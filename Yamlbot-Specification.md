@@ -49,6 +49,8 @@ root_keys:
 
 ```
 
+### root keys
+
 `root_keys` - The yaml keys that are specified as being at the top-most level of the yaml file.<br><br>
 This key is required in a rules file.
 
@@ -61,6 +63,8 @@ root_keys:
 ```
 
 Not having the `root_keys` key leads to a ValidationError.
+
+### required
 
 * `required` - Keys nested directly below a required key are marked as
 necessary for a properly formatted yaml file.
@@ -98,6 +102,8 @@ required subkeys must also be defined.
 
 This key is required in a rules file if `optional` keys are not specified.
 
+### optional
+
 * `optional` - Keys nested directly below an optional key may be missing
 from a properly formatted yaml file. The purpose of listing optional keys
 are to validate they contain the values the keys are given if they are
@@ -118,6 +124,8 @@ a yaml file and the yamlbot validator will not generate a violation.<br><br>
 
 This key is required in a rules file if `required` keys are not specified.
 
+### subkeys
+
 * `subkeys` - Keys below the `subkeys` key mark keys that are allowed to
 be below a particular key. `subkeys` take a map of `required` and
 `optional` keys.
@@ -133,6 +141,8 @@ be below a particular key. `subkeys` take a map of `required` and
 ```
 
 This key is optional in a rules file.
+
+### accepted types
 
 * `accepted_types` - Key that is nested below a user defined key. It
 determines the types of data accepted for a particular key.
@@ -152,6 +162,8 @@ The types are defined [types](#Types). To see what ruby objects yaml types are
 converted to see [yaml for ruby](http://yaml.org/YAML_for_ruby.html).<br><br>
 This key is required, if the parent key does not have a `subkeys` key, or if
 the parent key does not have a `values` key.
+
+### values
 
 * `values` - Key that is nested below a user defined key. It determines a list
 of possible that a particular key is allowed to have. Having value that is 
