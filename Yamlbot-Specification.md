@@ -3,6 +3,8 @@
 This document outlines the proper format when specifying rules within a
 `.yamlbot.yml` file.
 
+You can see a list of [examples](#Examples) below.
+
 ```yaml
 root_keys:
   required:
