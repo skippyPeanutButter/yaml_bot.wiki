@@ -12,7 +12,7 @@ root_keys:
             - subkey1:
                 accepted_types:
                   - String
-                  - List
+                  - Array
             - subkey2:
                 accepted_types:
                   - Integer
@@ -30,12 +30,12 @@ root_keys:
           - bar
     - key3:
         accepted_types:
-          - Boolean
+          - TrueClass
 
   optional:
     - key4:
         accepted_types:
-          - Integer
+          - Fixnum
         values:
           - 42
     - key5:
@@ -43,7 +43,7 @@ root_keys:
           required:
             key6:
               accepted_types:
-                - Integer
+                - Fixnum
 
 ```
 
@@ -133,13 +133,16 @@ be below a particular key. `subkeys` take a map of `required` and
 This key is optional in a rules file.
 
 `accepted_types` - Key that is nested below a user defined key. It
-determines the types of data accepted for a particular key. 
+determines the types of data accepted for a particular key.
+
+> Validating key `important_key` contains a value of a `Fixnum`
+type.
 
 ```yaml
   ...
-  key:
+  important_key:
     accepted_types:
-      - Integer
+      - Fixnum
       - ...
 ```
 
@@ -152,9 +155,12 @@ the parent key does not have a `values` key.
 of possible that a particular key is allowed to have. Having value that is 
 not part of that list causes a violation.
 
+> Validating key `important_key` contains one of the 3 allowed values `foo`,
+`bar`, or `baz`.
+
 ```yaml
   ...
-  key:
+  important_key:
     values:
       - foo
       - bar
