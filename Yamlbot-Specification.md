@@ -1,4 +1,4 @@
-# yamlbot specification
+# Yamlbot Specification
 
 This document outlines the proper format when specifying rules within a
 `.yamlbot.yml` file.
@@ -15,7 +15,7 @@ root_keys:
                   - Array
             - subkey2:
                 accepted_types:
-                  - Integer
+                  - Fixnum
           optional:
             - subkey3:
                 values:
@@ -60,7 +60,7 @@ root_keys:
 
 Not having the `root_keys` key leads to a ValidationError.
 
-`required` - Keys nested directly below a required key are marked as
+* `required` - Keys nested directly below a required key are marked as
 necessary for a properly formatted yaml file.
 
 ```yaml
@@ -96,7 +96,7 @@ required subkeys must also be defined.
 
 This key is required in a rules file if `optional` keys are not specified.
 
-`optional` - Keys nested directly below an optional key may be missing
+* `optional` - Keys nested directly below an optional key may be missing
 from a properly formatted yaml file. The purpose of listing optional keys
 are to validate they contain the values the keys are given if they are
 included. The `optional` key may be listed below the `root_keys` key and
@@ -116,7 +116,7 @@ a yaml file and the yamlbot validator will not generate a violation.<br><br>
 
 This key is required in a rules file if `required` keys are not specified.
 
-`subkeys` - Keys below the `subkeys` key mark keys that are allowed to
+* `subkeys` - Keys below the `subkeys` key mark keys that are allowed to
 be below a particular key. `subkeys` take a map of `required` and
 `optional` keys.
 
@@ -132,7 +132,7 @@ be below a particular key. `subkeys` take a map of `required` and
 
 This key is optional in a rules file.
 
-`accepted_types` - Key that is nested below a user defined key. It
+* `accepted_types` - Key that is nested below a user defined key. It
 determines the types of data accepted for a particular key.
 
 > Validating key `important_key` contains a value of a `Fixnum`
@@ -151,7 +151,7 @@ converted to see [yaml for ruby](http://yaml.org/YAML_for_ruby.html).<br><br>
 This key is required, if the parent key does not have a `subkeys` key, or if
 the parent key does not have a `values` key.
 
-`values` - Key that is nested below a user defined key. It determines a list
+* `values` - Key that is nested below a user defined key. It determines a list
 of possible that a particular key is allowed to have. Having value that is 
 not part of that list causes a violation.
 
@@ -172,6 +172,9 @@ the parent key does not have an `accepted_types` key.
 
 ### Examples
 
+Validating that the `language` key contains a value that is a `String` and 
+contains a value of `android`, `osx`, `ruby`, or `go`.
+
 ```yaml
 root_keys:
   required:
@@ -183,11 +186,39 @@ root_keys:
           - osx
           - ruby
           - go
+```
+
+Validating that the `shell` key contains a value that is a `String` and
+contains any value. It can thought of as validating the `shell` key
+contains any string.
+
+```yaml
+root_keys:
+  optional:
     - shell:
         accepted_types:
           - String
         values:
           - '*' # any value is acceptable
+```
+
+Validate `version` contains any floating point number.
+
+```yaml
+root_keys:
+  optional:
+    - version:
+        accepted_types:
+          - Float
+        values:
+          - '*' # any value is acceptable
+```
+
+Validating `rvm` contains the value '1.9.3', or '2.0.0'.
+
+```yaml
+root_keys:
+  optional:
     - rvm:
         values: ['1.9.3', '2.0.0']
 ```
